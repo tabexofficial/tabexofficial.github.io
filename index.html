@@ -22,6 +22,7 @@ h1{font-size:clamp(60px,8vw,132px)}
 h2{font-size:clamp(46px,6vw,92px)}
 h3{font-size:20px;line-height:1.3;font-weight:700}
 a{color:inherit}
+[tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .in{width:100%;max-width:1360px;margin:auto;padding-inline:clamp(18px,4.4vw,64px)}
 .pad{padding-block:clamp(72px,9vw,136px)}
@@ -265,6 +266,9 @@ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-presse
 $('rName').textContent=n;$('rOld').textContent=m(a);$('rOff').textContent='−'+m(a-t);$('rPaid').textContent=m(t);$('rRest').textContent=m(t*(1-RATE));$('rFee').textContent=m(t*RATE)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);const w=$('wrap');w.classList.remove('print');void w.offsetWidth;w.classList.add('print')});
 show(0);
+const clean=()=>history.replaceState(null,'',location.pathname+location.search);
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=document.querySelector(l.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true})});
+if(location.hash&&location.protocol==='https:'&&location.hostname.endsWith('.github.io'))addEventListener('load',()=>setTimeout(clean,300));
 const calc=()=>{const q=+$('boxes').value,s=+$('sold').value,p=+$('price').value,n=q*30*s/100;
 for(const i of['boxes','sold','price']){const e=$(i);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
 $('oBoxes').textContent=q;$('oSold').textContent=s+'%';$('oPrice').textContent=m(p);
